@@ -2,13 +2,12 @@
 /**
  * Navigation Menu Definer Block Snippet
  *
- * Uses checkbox hack for CSS-only mobile menu toggle.
- * The checkbox is placed before the nav element to enable sibling selectors.
+ * The menu is toggled in CSS by the checkbox, placed before the nav element to enable sibling selectors.
+ * assets/menu-toggle.js replaces the label with a button.
  */
-$toggleId = 'nav-toggle-' . $block->id();
 ?>
 <?php if ($block->hasNavToggler()): ?>
-    <input type="checkbox" id="<?= $toggleId ?>" class="nav-toggle-input" aria-hidden="true">
+    <input <?= attr($block->navToggleInputAttrs()) ?>>
 <?php endif ?>
 
 <<?= $block->wrapper() ?> <?= attr($block->navAttrs()) ?>>
@@ -26,16 +25,10 @@ $toggleId = 'nav-toggle-' . $block->id();
         </ul>
     <?php endif ?>
 
-    <ul class="nav-items" id="<?= $block->getUniqueNavId() ?>">
-        <?php foreach ($block->items() as $item): ?>
-            <li><?= $item ?></li>
-        <?php endforeach ?>
-    </ul>
-
     <?php if ($block->hasNavToggler()): ?>
         <ul class="nav-togglers">
             <li>
-                <label for="<?= $toggleId ?>" <?= attr($block->navTogglerAttrs()) ?>>
+                <label <?= attr($block->navToggleLabelAttrs()) ?>>
                     <span class="nav-toggler__closed">
                         <?= $block->menuIconClosed() ?>
                     </span>
@@ -43,7 +36,14 @@ $toggleId = 'nav-toggle-' . $block->id();
                         <?= $block->menuIconOpen() ?>
                     </span>
                 </label>
+                <?= js(kirby()->plugin('shallowred/navigation-menus')->asset('menu-toggle.js')->url(), ['type' => 'module']) ?>
             </li>
         </ul>
     <?php endif ?>
+
+    <ul class="nav-items" id="<?= $block->getUniqueNavId() ?>">
+        <?php foreach ($block->items() as $item): ?>
+            <li><?= $item ?></li>
+        <?php endforeach ?>
+    </ul>
 </<?= $block->wrapper() ?>>

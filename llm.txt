@@ -224,25 +224,8 @@ fields:
 <?php endif ?>
 ```
 
-### Mobile Navigation with JavaScript Enhancement
+### Mobile Menu Toggle
 
-```javascript
-// Progressive enhancement for mobile navigation
-document.addEventListener('DOMContentLoaded', function() {
-    const togglers = document.querySelectorAll('.nav-toggler');
-
-    togglers.forEach(toggler => {
-        toggler.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = toggler.getAttribute('data-nav-target');
-            const nav = document.querySelector(targetId);
-            const isExpanded = toggler.getAttribute('aria-expanded') === 'true';
-
-            toggler.setAttribute('aria-expanded', !isExpanded);
-            nav.classList.toggle('is-open');
-        });
-    });
-});
-```
+The site's CSS shows `.nav-items` when `.nav-toggle-input:checked + nav` matches. `assets/menu-toggle.js`, loaded by the snippet, replaces the `.nav-toggler` label with a button whose `aria-expanded` follows the checkbox. See "Mobile Menu Toggle" in `README.md`.
 
 The plugin generates semantic, accessible HTML that works with any CSS framework while providing comprehensive navigation functionality including mobile support, breadcrumbs, and multilingual capabilities.

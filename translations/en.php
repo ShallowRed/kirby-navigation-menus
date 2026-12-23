@@ -3,7 +3,7 @@
 return [
     'shallowred.navigation-menus.navigation.aria-label' => 'Navigation menu',
     'shallowred.navigation-menus.breadcrumb.aria-label' => 'Breadcrumb',
-    'shallowred.navigation-menus.nav-toggler.aria-label' => 'Open navigation menu',
+    'shallowred.navigation-menus.nav-toggler.aria-label' => 'Navigation menu',
     'shallowred.navigation-menus.menu-icon.closed' => 'Menu',
     'shallowred.navigation-menus.menu-icon.open' => 'Close',
     'shallowred.navigation-menus.error.no-menus-available' => 'No menus available',

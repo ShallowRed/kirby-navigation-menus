@@ -1,0 +1,12 @@
+{
+  "name": "kirby-navigation-menus-tests",
+  "private": true,
+  "description": "E2E tests for Kirby Navigation Menus plugin",
+  "scripts": {
+    "test": "playwright test",
+    "postinstall": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

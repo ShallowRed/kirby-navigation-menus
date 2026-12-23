@@ -293,7 +293,7 @@ This returns information about each declared menu including:
 2. **Debug not working**: Ensure `debug` is `true` in main Kirby config
 3. **CSS classes not applying**: Verify CSS configuration options
 4. **External links blocked**: Check `security.allow-external-links` setting
-5. **Mobile toggle not working**: Ensure JavaScript is implemented for toggle functionality
+5. Mobile toggle not working: check that your CSS reads the checkbox, see [Mobile Menu Toggle](README.md#mobile-menu-toggle)
 
 ## Migration from Previous Versions
 
