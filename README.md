@@ -139,14 +139,10 @@ return [
 ];
 ```
 
-### Mobile & Accessibility
+### Accessibility
 
 ```php
 return [
-    'shallowred.navigation-menus.mobile' => [
-        'breakpoint' => '768px',
-        'close-on-outside-click' => true,
-    ],
     'shallowred.navigation-menus.accessibility' => [
         'enable-skip-link' => true,
         'skip-link-text' => 'Skip to main content',

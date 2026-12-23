@@ -4,6 +4,10 @@ All notable changes to this plugin are documented in this file. The format follo
 
 ## [Unreleased]
 
+### Removed
+
+- The `shallowred.navigation-menus.mobile` options and `Config::getMobile()`. No code read them.
+
 ### Fixed
 
 - The static menu page declares the language of the site.

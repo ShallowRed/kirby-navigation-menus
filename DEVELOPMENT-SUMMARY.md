@@ -70,7 +70,7 @@ public function buildLinkAttributes(string $url, bool $isTargetBlank, bool $isEx
 
 #### `Config` Class (`src/Utils/Config.php`)
 - **Centralized configuration access** with type-safe defaults
-- **Structured configuration groups** (defaults, CSS, security, mobile, accessibility, debug)
+- **Structured configuration groups** (defaults, CSS, security, accessibility, debug)
 - **Validation and fallback handling**
 - **Environment-aware configuration**
 
@@ -133,7 +133,7 @@ NavigationHelper::getMenu('main')
 
 #### `CONFIGURATION.md`
 - **Complete reference** for all 50+ configuration options
-- **Categorized by functionality** (defaults, CSS, security, mobile, accessibility, debug)
+- **Categorized by functionality** (defaults, CSS, security, accessibility, debug)
 - **Environment-specific examples** for development and production
 - **Advanced configuration patterns**
 - **Troubleshooting guide**

@@ -110,27 +110,7 @@ Configure security and URL validation settings.
 ]
 ```
 
-### 4. Mobile Navigation (`mobile.*`)
-
-Configure mobile-specific navigation behavior.
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `breakpoint` | string | `"768px"` | Mobile breakpoint for CSS |
-| `close-on-outside-click` | bool | `true` | Close menu when clicking outside |
-| `enable-touch-gestures` | bool | `true` | Enable touch/swipe gestures |
-| `menu-direction` | string | `"left"` | Mobile menu slide direction |
-
-**Example:**
-```php
-'shallowred.navigation-menus.mobile' => [
-    'breakpoint' => '992px',
-    'close-on-outside-click' => false,
-    'menu-direction' => 'right',
-]
-```
-
-### 5. Accessibility (`accessibility.*`)
+### 4. Accessibility (`accessibility.*`)
 
 Configure accessibility features and compliance.
 
@@ -153,7 +133,7 @@ Configure accessibility features and compliance.
 ]
 ```
 
-### 6. Debug & Development (`debug.*`)
+### 5. Debug & Development (`debug.*`)
 
 Configure debugging and development features.
 
@@ -173,7 +153,7 @@ Configure debugging and development features.
 ]
 ```
 
-### 7. Declared Navigation Menus (`declared-navigation-menus`)
+### 6. Declared Navigation Menus (`declared-navigation-menus`)
 
 Define your navigation menus and their configuration.
 
@@ -264,12 +244,6 @@ return [
     'shallowred.navigation-menus.defaults' => [
         'has-toggler' => true,
         'layout' => 'vertical', // Better for mobile
-    ],
-    'shallowred.navigation-menus.mobile' => [
-        'breakpoint' => '1024px', // Larger breakpoint
-        'close-on-outside-click' => true,
-        'enable-touch-gestures' => true,
-        'menu-direction' => 'left',
     ],
     'shallowred.navigation-menus.css' => [
         'nav-toggler-class' => 'hamburger-menu',

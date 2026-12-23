@@ -77,19 +77,6 @@ final class Config
     }
 
     /**
-     * Get mobile configuration
-     */
-    public static function getMobile(): array
-    {
-        return self::get('mobile', [
-            'breakpoint' => '768px',
-            'close-on-outside-click' => true,
-            'enable-touch-gestures' => true,
-            'menu-direction' => 'left',
-        ]);
-    }
-
-    /**
      * Get accessibility configuration
      */
     public static function getAccessibility(): array
