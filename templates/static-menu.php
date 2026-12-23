@@ -11,7 +11,7 @@
 use ShallowRed\NavigationMenus\Models\StaticMenuPage;
 ?>
 <!DOCTYPE html>
-<html lang="<?= site()->language() ? site()->language()->code() : 'en' ?>">
+<html lang="<?= kirby()->language()?->code() ?? 'en' ?>">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

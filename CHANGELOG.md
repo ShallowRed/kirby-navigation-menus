@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- The static menu page declares the language of the site.
+
 ## [2.0.0](https://github.com/ShallowRed/kirby-navigation-menus/compare/0.1.5...v2.0.0) - 2026-10-16
 
 ### Breaking changes
