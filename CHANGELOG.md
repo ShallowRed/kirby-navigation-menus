@@ -7,6 +7,7 @@ All notable changes to this plugin are documented in this file. The format follo
 ### Fixed
 
 - The static menu page declares the language of the site.
+- The items of a `nav-dropdown` block are written in the direction of their own text: the punctuation of a label such as "Who are we?" stays at its end. The list keeps the `dir="rtl"` attribute, with which Pico CSS aligns it to the right.
 
 ## [2.0.0](https://github.com/ShallowRed/kirby-navigation-menus/compare/0.1.5...v2.0.0) - 2026-10-16
 
