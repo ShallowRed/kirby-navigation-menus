@@ -1,0 +1,10 @@
+{
+    "require": {
+        "getkirby/cms": "^5.0 || ^6.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "getkirby/composer-installer": false
+        }
+    }
+}

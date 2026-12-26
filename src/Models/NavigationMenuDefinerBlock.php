@@ -215,7 +215,40 @@ class NavigationMenuDefinerBlock extends Block
     }
 
     /**
+     * Get the id of the checkbox that opens the menu
+     */
+    public function getNavToggleId(): string
+    {
+        return 'nav-toggle-' . $this->id();
+    }
+
+    /**
+     * Get attributes of the checkbox that opens the menu
+     */
+    public function navToggleInputAttrs(): array
+    {
+        $attrs = [
+            'type' => 'checkbox',
+            'id' => $this->getNavToggleId(),
+            'class' => 'nav-toggle-input',
+        ];
+
+        if (Config::getAccessibility()['aria-expanded']) {
+            $attrs['aria-controls'] = $this->getUniqueNavId();
+        }
+
+        // Screen reader text
+        if (Config::getAccessibility()['screen-reader-text']) {
+            $attrs['aria-label'] = t('shallowred.navigation-menus.nav-toggler.aria-label');
+        }
+
+        return $attrs;
+    }
+
+    /**
      * Get navigation toggler attributes
+     *
+     * @deprecated Kept for sites that override the snippet. Use navToggleInputAttrs() and navToggleLabelAttrs().
      */
     public function navTogglerAttrs(): array
     {
@@ -247,6 +280,19 @@ class NavigationMenuDefinerBlock extends Block
         $attrs['data-toggle'] = 'navigation';
 
         return $attrs;
+    }
+
+    /**
+     * Get attributes of the label that assets/menu-toggle.js replaces with a button
+     */
+    public function navToggleLabelAttrs(): array
+    {
+        return [
+            'for' => $this->getNavToggleId(),
+            'class' => Config::getCssValue('nav-toggler-class') ?: 'nav-toggler',
+            'data-nav-target' => '#' . $this->getUniqueNavId(),
+            'data-toggle' => 'navigation',
+        ];
     }
 
     /**

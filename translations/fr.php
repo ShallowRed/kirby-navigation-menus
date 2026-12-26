@@ -3,7 +3,7 @@
 return [
     'shallowred.navigation-menus.navigation.aria-label' => 'Menu de navigation',
     'shallowred.navigation-menus.breadcrumb.aria-label' => 'Fil d\'Ariane',
-    'shallowred.navigation-menus.nav-toggler.aria-label' => 'Ouvrir le menu de navigation',
+    'shallowred.navigation-menus.nav-toggler.aria-label' => 'Menu de navigation',
     'shallowred.navigation-menus.menu-icon.closed' => 'Menu',
     'shallowred.navigation-menus.menu-icon.open' => 'Fermer',
     'shallowred.navigation-menus.error.no-menus-available' => 'Aucun menu disponible',

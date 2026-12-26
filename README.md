@@ -139,14 +139,10 @@ return [
 ];
 ```
 
-### Mobile & Accessibility
+### Accessibility
 
 ```php
 return [
-    'shallowred.navigation-menus.mobile' => [
-        'breakpoint' => '768px',
-        'close-on-outside-click' => true,
-    ],
     'shallowred.navigation-menus.accessibility' => [
         'enable-skip-link' => true,
         'skip-link-text' => 'Skip to main content',
@@ -315,25 +311,54 @@ breadcrumb: true
 layout: horizontal # Automatically set for breadcrumbs
 ```
 
-### Mobile Navigation with JavaScript
+### Mobile Menu Toggle
 
-```javascript
-// Basic mobile navigation toggle
-document.addEventListener('DOMContentLoaded', function() {
-    const togglers = document.querySelectorAll('.nav-toggler');
+A menu with the toggler enabled renders a checkbox before the `<nav>`. Your CSS shows the menu when the checkbox is checked. With `layout: vertical`, the menu is an `<aside>`: write `+ aside` in place of `+ nav` in these selectors.
 
-    togglers.forEach(toggler => {
-        toggler.addEventListener('click', function(e) {
-            e.preventDefault();
-            const nav = document.querySelector('#main-nav');
-            const isExpanded = toggler.getAttribute('aria-expanded') === 'true';
+```css
+.nav-toggle-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
 
-            toggler.setAttribute('aria-expanded', !isExpanded);
-            nav.classList.toggle('is-open');
-        });
-    });
-});
+.nav-toggler {
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.nav-toggle-input:focus-visible + nav .nav-toggler,
+.nav-toggler:focus-visible {
+    outline: 2px solid;
+}
+
+.nav-toggle-input:checked + nav .nav-toggler__closed,
+.nav-toggle-input:not(:checked) + nav .nav-toggler__open {
+    display: none;
+}
+
+@media (width <= 768px) {
+    .nav-toggle-input:not(:checked) + nav .nav-items {
+        display: none;
+    }
+}
+
+@media (width > 768px) {
+    .nav-toggle-input,
+    .nav-togglers {
+        display: none;
+    }
+}
 ```
+
+The snippet loads `assets/menu-toggle.js`, which replaces the `.nav-toggler` label with a `<button>` whose `aria-expanded` follows the checkbox. Without JavaScript, the checkbox stays focusable and the Space key toggles the menu.
 
 ## Styling Examples
 
@@ -364,29 +389,6 @@ document.addEventListener('DOMContentLoaded', function() {
     color: var(--primary-color);
 }
 
-/* Mobile navigation */
-@media (max-width: 768px) {
-    .nav-list {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: white;
-        border: 1px solid #ddd;
-        padding: 1rem;
-    }
-
-    .nav-list.is-open {
-        display: flex;
-    }
-
-    .nav-toggler {
-        display: block;
-    }
-}
-
 /* Dropdown menus */
 .dropdown {
     position: relative;
@@ -415,7 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 1. **Navigation not appearing**: Check that your menu is properly configured in `site/config/config.php`
 2. **Current page not detected**: Ensure `auto-current-detection` is enabled
-3. **Mobile toggle not working**: Add JavaScript for mobile toggle functionality
+3. Mobile toggle not working: check that your CSS reads the checkbox, see [Mobile Menu Toggle](#mobile-menu-toggle)
 4. **Dropdown menus not styling**: Check your CSS for `.dropdown` classes
 
 ### Debug Mode
@@ -476,7 +478,13 @@ MIT License. See LICENSE.md for details.
 
 ## Development
 
-*Add instructions on how to help working on the plugin (e.g. npm setup, Composer dev dependencies, etc.)*
+The end-to-end tests run Playwright against the site in `demo/`:
+
+```bash
+composer install --working-dir=demo
+pnpm install
+pnpm test
+```
 
 ## License
 

@@ -6,3 +6,10 @@
 
 # Composer files
 /vendor
+/demo/vendor
+/demo/composer.lock
+/demo/media
+
+# Playwright
+/test-results
+/playwright-report

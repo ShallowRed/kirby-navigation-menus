@@ -71,12 +71,7 @@ Kirby::plugin('shallowred/navigation-menus', [
         'shallowred.navigation-menus.security.validate-urls' => true,
         'shallowred.navigation-menus.security.sanitize-html' => true,
 
-        // Mobile & accessibility
-        'shallowred.navigation-menus.mobile.breakpoint' => '768px',
-        'shallowred.navigation-menus.mobile.close-on-outside-click' => true,
-        'shallowred.navigation-menus.mobile.enable-touch-gestures' => true,
-        'shallowred.navigation-menus.mobile.menu-direction' => 'left',
-
+        // Accessibility
         'shallowred.navigation-menus.accessibility.enable-skip-link' => false,
         'shallowred.navigation-menus.accessibility.skip-link-text' => 'Skip to main content',
         'shallowred.navigation-menus.accessibility.focus-management' => true,

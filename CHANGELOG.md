@@ -2,6 +2,30 @@
 
 All notable changes to this plugin are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Breaking changes
+
+- With JavaScript, `.nav-toggler` is a `<button>`. Reset the browser's button styles in the site's CSS, as in "Mobile Menu Toggle" in `README.md`, and replace `label.nav-toggler` selectors with `.nav-toggler`.
+- The toggler comes before the menu items in the HTML, so that Tab moves from the open toggler into the menu. Check its position when the menu is open, and set it with `order` if needed.
+- The toggler script given as an example in the 2.0.0 `README.md` and `llm.txt` conflicts with `assets/menu-toggle.js`: the announced state is the opposite of the real one. Remove it from the site, and show the menu with `.nav-toggle-input:checked + nav .nav-items` in place of its `is-open` class.
+- The accessible name of the toggler comes from the `shallowred.navigation-menus.nav-toggler.aria-label` translation, "Navigation menu" in English. Move a custom `shallowred.navigation-menus.mobile.toggle-label` translation to this key.
+
+### Deprecated
+
+- `navTogglerAttrs()`. A site that overrides the `navigation-menu-definer` snippet keeps its current markup; to get the button, remove the override together with any keyboard script written for the label.
+
+### Removed
+
+- The `shallowred.navigation-menus.mobile` options and `Config::getMobile()`. No code read them.
+
+### Fixed
+
+- On a multilingual site, the static menu page declares the current language.
+- The items of a `nav-dropdown` block are written in the direction of their own text: the punctuation of a label such as "Who are we?" stays at its end. The list keeps the `dir="rtl"` attribute, with which Pico CSS aligns it to the right.
+- The mobile toggler is the only focusable control, Enter and Space toggle the menu, and `aria-expanded` follows its state. Without JavaScript, the checkbox is exposed to assistive technologies.
+- The accessible name of the toggler is translated.
+
 ## [2.0.0](https://github.com/ShallowRed/kirby-navigation-menus/compare/0.1.5...v2.0.0) - 2026-10-16
 
 ### Breaking changes
