@@ -313,7 +313,7 @@ layout: horizontal # Automatically set for breadcrumbs
 
 ### Mobile Menu Toggle
 
-A menu with the toggler enabled renders a checkbox before the `<nav>`. Your CSS shows the menu when the checkbox is checked:
+A menu with the toggler enabled renders a checkbox before the `<nav>`. Your CSS shows the menu when the checkbox is checked. With `layout: vertical`, the menu is an `<aside>`: write `+ aside` in place of `+ nav` in these selectors.
 
 ```css
 .nav-toggle-input {
